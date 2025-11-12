@@ -1,0 +1,15 @@
+<!-- stories/templates/stories/story_list.html -->
+<div class="story-container">
+    {% for story in stories %}
+        <div class="story-circle" data-story-id="{{ story.id }}">
+            {% if story.content_type == 'image' %}
+                <img src="{{ story.content_file.url }}" alt="{{ story.title }}" class="story-img">
+            {% else %}
+                <video controls class="story-video">
+                    <source src="{{ story.content_file.url }}" type="video/mp4">
+                    مرورگر شما از ویدئو پشتیبانی نمی‌کند.
+                </video>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>

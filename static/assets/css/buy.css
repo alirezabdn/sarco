@@ -1,0 +1,225 @@
+/* استایل‌های پایه */
+.buy-purvhase-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.right_footer_desproduct {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+/* استایل‌های مخصوص ردیف اول (.row) */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    align-items: center;
+}
+
+.row .col-price {
+    flex: 1;
+    min-width: 120px;
+}
+
+.row .col-button {
+    flex: 1;
+    min-width: 140px;
+}
+
+.row #price-display {
+    margin: 0;
+    font-size: clamp(14px, 2vw, 18px);
+    color: #333;
+}
+
+/* استایل‌های مخصوص ردیف دوم (.row2) */
+.row2 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+.row2 .col-variant {
+    min-width: 120px;
+}
+
+.row2 .col-quantity {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* استایل‌های مشترک (بدون تاثیر بر هم) */
+.col {
+    flex-direction: column;
+}
+
+.btn {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: clamp(14px, 2vw, 16px);
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    background-color: #4CAF50;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #45a049;
+}
+
+
+
+/* تنظیمات ریسپانسیو */
+@media (max-width: 768px) {
+    .row {
+        flex-direction: row;
+    }
+
+    .form-select {
+        width: 50%;
+    }
+
+    .row .col-price,
+    .row .col-button {
+        width: 100%;
+    }
+
+    .row2 {
+        flex-direction: row;
+    }
+
+    .row2 .col-variant,
+    .row2 .col-quantity {
+        width: 100%;
+    }
+}
+
+@media (min-width: 769px) {
+    .row {
+        flex-direction: row;
+    }
+
+    .row2 {
+        flex-direction: row;
+    }
+}
+
+/* تنظیمات برای عرض 430px */
+@media (max-width: 430px) and (min-width: 414px) {
+    .form-select {
+        width: 134px;
+        padding: 7px 34px;
+        font-size: 15px;
+        background-size: 14px;
+        background-position: right 8px center;
+    }
+}
+
+/* تنظیمات برای عرض 414px */
+@media (max-width: 414px) and (min-width: 375px) {
+    .form-select {
+        width: 135px;
+        padding: 6px 30px;
+        font-size: 14px;
+        border-radius: 5px;
+        background-size: 13px;
+    }
+}
+
+/* تنظیمات برای عرض 375px */
+@media (max-width: 375px) {
+    .form-select {
+        width: 135px;
+        padding: 5px 30px;
+        font-size: 13px;
+        border-radius: 4px;
+        background-size: 12px;
+        background-position: right 5px center;
+    }
+}
+
+/* تنظیمات برای حالت hover و focus */
+.form-select:hover {
+    border-color: #aaa;
+}
+
+.form-select:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+@media (max-width: 1024px) and (min-width: 821px) {
+    .buy-purvhase-info {
+        padding: 0 20px;
+    }
+
+    .form-select {
+        width: 137px;
+        padding: 10px 40px 10px 15px;
+        font-size: 12px;
+    }
+}
+
+/* تنظیمات برای 820px */
+@media (max-width: 820px) and (min-width: 769px) {
+    .row, .row2 {
+        gap: 8px;
+    }
+
+    .form-select {
+        width: 140px;
+        padding: 9px 38px 9px 14px;
+        font-size: 12px;
+    }
+
+    .btn {
+        padding: 10px;
+    }
+}
+
+/* تنظیمات برای 768px */
+@media (max-width: 768px) {
+    .row {
+        flex-direction: row;
+        gap: 15px;
+    }
+
+    .row2 {
+        flex-direction: row;
+    }
+
+    .form-select {
+        width: 140px;
+        padding: 8px 34px 8px 12px;
+        font-size: 12px;
+    }
+
+    .row .col-price,
+    .row .col-button,
+    .row2 .col-variant,
+    .row2 .col-quantity {
+        flex: 1 1 45%;
+        min-width: auto;
+    }
+}
+
+/* استایل‌های مخصوص left_footer_desproduct */
+.left_footer_desproduct {
+    margin-top: 10px;
+}
+
+.selected-count {
+    font-size: clamp(14px, 2vw, 16px);
+    color: #666;
+}

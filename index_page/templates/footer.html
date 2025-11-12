@@ -1,0 +1,132 @@
+{% load static %}
+<div class="footer-nav">
+
+
+    <div class="container">
+
+        <ul class="footer-nav-list">
+
+            <li class="footer-nav-item">
+                <h2 class="nav-title">طراح سایت</h2>
+            </li>
+            <p class="footer-nav-link">سید علیرضا برادران سادات</p>
+            <li class="footer-nav-item flex">
+                <a target="_blank" href="https://t.me/your_telegram_username" class="footer-nav-link">
+                    <div class="icon-box">
+                        <i class="ri-telegram-fill"></i>
+                    </div>
+                </a>
+            </li>
+
+            <li class="footer-nav-item flex">
+                <a target="_blank" href="https://linkedin.com" class="footer-nav-link">
+                    <div class="icon-box">
+                        <ion-icon name="logo-linkedin"></ion-icon>
+                    </div>
+                </a>
+            </li>
+
+        </ul>
+
+        <ul class="footer-nav-list">
+
+            <li class="footer-nav-item">
+                <h2 class="nav-title">منوها</h2>
+            </li>
+
+            <li class="footer-nav-item flex">
+                <a class="footer-nav-link" href="{% url 'Home' %}">فروشگاه</a>
+            </li>
+
+            <li class="footer-nav-item flex">
+                <a class="footer-nav-link" href="{% url 'all_products' %}">همه محصولات</a>
+            </li>
+
+            <li class="footer-nav-item flex">
+                <a class="footer-nav-link" href="{% url 'Amazing sales' %}">شگفت،انگیزها</a>
+            </li>
+
+            <li class="footer-nav-item flex">
+                <a class="footer-nav-link" href="{% url 'best sellers' %}">پرفروش،ترین ها</a>
+            </li>
+
+        </ul>
+
+        <ul class="footer-nav-list">
+
+            <li class="footer-nav-item">
+                <h2 class="nav-title">فروشگاه</h2>
+            </li>
+
+            <li class="footer-nav-item flex">
+                <a class="footer-nav-link" href="{% url 'about_us' %}">درباره ما</a>
+            </li>
+
+            <li class="footer-nav-item flex">
+                <a class="footer-nav-link" href="{% url 'contact_us' %}">تماس با ما</a>
+            </li>
+
+            <li class="footer-nav-item flex">
+                <a class="footer-nav-link" href="{% url 'terms_of_service' %}">قوانین سایت</a>
+            </li>
+
+            <li class="footer-nav-item flex">
+                <a class="footer-nav-link" href="{% url 'privacy' %}">حریم خصوصی</a>
+            </li>
+
+        </ul>
+        <div class="testimonial-card">
+
+            <img src="{% static 'assets/img/enamad.PNG' %}" alt="alan doe" class="testimonial-banner"
+                 width="80" height="80">
+
+            <a target="_blank" href="https://trustseal.enamad.ir/?id=134654&Code=4j1w2KB1tHyzRXNvZWTa">
+                <p class="testimonial-name">نماد اعتماد الکترونیک</p>
+
+                <p class="testimonial-title">شرکت سرو آذین رویش</p>
+
+                <p style="font-size: 15px;" class="testimonial-desc">
+                    پشتیبانی 9 الی 17
+                </p>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- اضافه شدن بخش سبز پایین -->
+    <div class="footer-bottom-green">
+        <div class="container flex-between">
+            <div class="feature-box">
+                <div class="icon-box">
+                    <img src="{% static 'assets/images/icons/truck.png' %}" alt="تحویل سریع کالا" width="50" height="50">
+                </div>
+                <p>ارسال رایگان</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="icon-box">
+                    <img src="{% static 'assets/images/icons/card.png' %}" alt="تحویل سریع کالا" width="50" height="50">
+                </div>
+                <p>پرداخت امن</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="icon-box">
+                    <img src="{% static 'assets/images/icons/fast-delivery.png' %}" alt="تحویل سریع کالا" width="50"
+                         height="50">
+                </div>
+                <p>تحویل سریع کالا</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="icon-box">
+                    <img src="{% static 'assets/images/icons/original.png' %}" alt="تحویل سریع کالا" width="50"
+                         height="50">
+
+                </div>
+                <p>ضمانت اصل بودن کالا</p>
+            </div>
+        </div>
+    </div>
+</div>
+<p class="footer_p">کلیه حقوق این سایت متعلق به فروشگاه سارکو میباشد</p>

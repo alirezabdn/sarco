@@ -1,0 +1,37 @@
+:root {
+  --salmon-pink: #a2c046;
+}
+.pagination {
+  direction: rtl;
+  justify-content: center;
+  margin-top: 60px;
+  display: flex;
+  list-style-type: none;
+  padding: 0;
+}
+
+.pagination a {
+  color: var(--salmon-pink);
+  padding: 10px 15px;
+  margin: 0 4px;
+  text-decoration: none;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.pagination a.active {
+  background-color: var(--salmon-pink);
+  color: white;
+  border: 1px solid var(--salmon-pink);
+}
+
+.pagination a:hover:not(.active) {
+  background-color: #ddd;
+  color: var(--salmon-pink);
+}
+
+.pagination a.disabled {
+  color: #ccc;
+  pointer-events: none;
+}

@@ -1,0 +1,19 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/stories.css' %}">
+
+<div class="story-bar">
+  {% for story in stories %}
+    <div class="story-circle"
+         onclick="openStory('{{ story.media.url }}', {{ story.is_video|yesno:'true,false' }})">
+        <img src="{{ story.thumbnail.url }}" alt="{{ story.title }}">
+    </div>
+  {% endfor %}
+</div>
+
+<!-- مدال -->
+<div id="storyModal">
+  <div class="modal-box">
+      <span class="modal-close" onclick="closeStory()">×</span>
+      <div id="storyContentBox"></div>
+  </div>
+</div>

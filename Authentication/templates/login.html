@@ -1,0 +1,233 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sarco</title>
+
+    <!--
+    - favicon
+  -->
+    <link
+            href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+            rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="{% static 'img/logo.png' %}" type="image/x-icon"/>
+
+    <!--
+    - custom css link
+  -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}"/>
+    <link rel="stylesheet" href="{% static 'assets/css/login.css' %}"/>
+
+    <!--
+    - google font link
+  -->
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+            rel="stylesheet"
+    />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+
+<body>
+<div class="overlay" data-overlay></div>
+
+<!--
+- MODAL
+-->
+<!-- Notification -->
+<div class="modal" data-modal>
+    <div class="modal-close-overlay" data-modal-overlay></div>
+
+    <div class="modal-content">
+        <button class="modal-close-btn" data-modal-close>
+            <ion-icon name="close-outline"></ion-icon>
+        </button>
+
+        <div class="newsletter-img">
+            <img
+                    src="{% static 'assets/images/newsletter.png' %}"
+                    alt="subscribe newsletter"
+                    width="400"
+                    height="400"
+            />
+        </div>
+
+        <div class="newsletter">
+            <form action="#">
+                <div class="newsletter-header">
+                    <h3 class="newsletter-title">Subscribe Newsletter.</h3>
+
+                    <p class="newsletter-desc">
+                        Subscribe the <b>Anon</b> to get latest products and discount
+                        update.
+                    </p>
+                </div>
+
+                <input
+                        type="email"
+                        name="email"
+                        class="email-field"
+                        placeholder="Email Address"
+                        required
+                />
+
+                <button type="submit" class="btn-newsletter">Subscribe</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--
+- NOTIFICATION TOAST
+-->
+
+<div class="notification-toast" data-toast>
+    <button class="toast-close-btn" data-toast-close>
+        <ion-icon name="close-outline"></ion-icon>
+    </button>
+
+    <div class="toast-banner">
+        <img
+                src="{% static 'assets/img/3.jpg' %}"
+                alt="Rose Gold Earrings"
+                width="80"
+                height="70"
+        />
+    </div>
+
+    <div class="toast-detail">
+        <p class="toast-message">Lorem ipsum dolor sit amet.</p>
+
+        <p class="toast-title">Lorem, ipsum dolor.</p>
+
+        <p class="toast-meta">
+            <time datetime="PT2M">2 Minutes</time>
+            ago
+        </p>
+    </div>
+</div>
+
+<!--
+- HEADER
+-->
+
+{% include 'header.html' %}
+
+<!--
+- MAIN
+-->
+<main>
+    <br><br><br>
+    <div class="product-container">
+
+        <div class="container">
+
+            <div class="sidebar  has-scrollbar" data-mobile-menu>
+
+                {% include 'sidebar-category.html' %}
+
+                <div class="product-showcase">
+                    <div class="showcase-wrapper">
+                        <div class="showcase-container">
+                            <h3 class="showcase-heading">تخفیفات</h3>
+                            {% include 'Discounts.html' %}
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="product-box">
+                <div class="info">
+                    <div class="password-container">
+                        <div class="change-password-section">
+
+                            <form method="POST" action="{% url 'login' %}">
+                                <input type="hidden" name="g-recaptcha-response" id="recaptcha"/>
+                                {% csrf_token %}
+                                <div class="input-group">
+                                    <label for="new-password">:نام کاربری</label>
+                                    <div class="input-wrapper">
+                                        <input
+                                                type="text"
+                                                id="new-password"
+                                                placeholder="نام کاربری خود را وارد کنید"
+                                                required
+                                                name="username"
+                                        />
+                                        <span class="toggle-password"><i class="ri-user-line"></i>️</span>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="confirm-password">:رمز عبور</label>
+                                    <div class="input-wrapper">
+                                        <input
+                                                name="password"
+                                                type="password"
+                                                id="confirm-password"
+                                                placeholder="رمز عبور خود را وارد کنید"
+                                                required
+                                        />
+                                        <span class="toggle-password"><i class="ri-lock-line"></i></span>
+                                    </div>
+                                </div>
+                                <div class="google-re" style="direction: rtl">
+                                    <div
+                                            class="g-recaptcha"
+                                            data-sitekey="{{ recaptcha_public_key }}"
+                                    ></div>
+                                </div>
+                                <br/>
+                                <div class="buttons">
+                                    <button class="ce_button" type="submit">ورود</button>
+                                    <a class="ce_button" href="{% url 'password_reset' %}"
+                                    >فراموشی رمز عبور</a
+                                    >
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</main>
+
+<!--
+- FOOTER
+-->
+
+<footer>
+    {% include 'footer.html' %}
+</footer>
+
+<!-- custom js link -->
+<script src="{% static 'assets/js/script.js' %}"></script>
+
+<!--
+- ionicon link
+-->
+<script
+        type="module"
+        src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+></script>
+<script
+        nomodule
+        src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
+></script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</body>
+</html>

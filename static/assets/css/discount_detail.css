@@ -1,0 +1,36 @@
+.product-price {
+    font-family: Arial, sans-serif;
+    margin: 10px 0;
+}
+
+.product-price span{
+    column-gap: 18px;
+    width: 100%;
+}
+
+.price {
+    width: 200%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.original-price {
+    display: flex;
+    font-size: 16px;
+    color: #888;
+    text-decoration: line-through;
+}
+
+.discount-price {
+    display: flex;
+    font-size: 18px;
+    color: #a2c046;;
+    font-weight: bold;
+}
+
+.only-price {
+    font-size: 18px;
+    color: #333;
+    font-weight: bold;
+}

@@ -1,0 +1,66 @@
+{% load static %} 
+<div class="sidebar-category">
+    <div class="sidebar-top">
+      <h2 class="sidebar-title">دسته بندی</h2>
+
+      <button class="sidebar-close-btn" data-mobile-menu-close-btn>
+        <ion-icon name="close-outline"></ion-icon>
+      </button>
+    </div>
+
+    <ul class="sidebar-menu-category-list">
+
+      <li class="sidebar-menu-category">
+
+        <button class="sidebar-accordion-menu" data-accordion-btn>
+
+          <div class="menu-title-flex">
+
+            <p class="menu-title">پودری</p>
+          </div>
+
+          <div>
+            <ion-icon name="add-outline" class="add-icon"></ion-icon>
+            <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+          </div>
+
+        </button>
+
+        <ul class="sidebar-submenu-category-list" data-accordion>
+
+          <li class="sidebar-submenu-category">
+            <a href="{% url 'category_products' 10 %}" class="sidebar-submenu-title">
+              <p class="product-name">پودری</p>
+            </a>
+          </li>
+        </ul>
+
+      </li>
+
+      <li class="sidebar-menu-category">
+
+        <button class="sidebar-accordion-menu" data-accordion-btn>
+
+          <div class="menu-title-flex">
+
+            <p class="menu-title">مایع</p>
+          </div>
+
+          <div>
+            <ion-icon name="add-outline" class="add-icon"></ion-icon>
+            <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+          </div>
+
+        </button>
+
+        <ul class="sidebar-submenu-category-list" data-accordion>
+
+          <li class="sidebar-submenu-category">
+            <a href="{% url 'category_products' 11 %}" class="sidebar-submenu-title">
+              <p class="product-name">مایع</p>
+            </a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+</div>

@@ -1,0 +1,30 @@
+{% load humanize %}
+<div class="sidebar-scroll-container">
+    {% for item in sale_products %}
+        <div class="showcase">
+            <a href="{% url 'product' item.id %}" class="showcase-img-box">
+                <img src="{{ item.picture.url }}" alt="{{ item.name }}" width="75" height="90"
+                     class="showcase-img">
+            </a>
+
+            <div class="showcase-content">
+                <a href="{% url 'product' item.id %}">
+                    <h4 class="showcase-title">{{ item.name }}</h4>
+                </a>
+
+                <div class="price-box">
+                    {% for variant in item.variants.all %}
+                        {% if variant.is_sale %}
+                            <del>{{ variant.price_varient | intcomma }} تومان</del>
+                            <p class="price">{{ variant.sale_price_varient | intcomma }} تومان</p>
+                        {% endif %}
+                    {% empty %}
+                        <p class="price">{{ item.price | intcomma }} تومان</p>
+                    {% endfor %}
+                    <div class="price-box-border"></div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+

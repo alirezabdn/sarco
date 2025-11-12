@@ -1,0 +1,135 @@
+.password-container {
+    margin: 43px auto 73px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 90%; /* تغییر به واحد درصدی برای واکنشگرایی */
+    max-width: 600px; /* حداکثر عرض برای جلوگیری از تغییر بیش از حد */
+}
+
+.change-password-section {
+    text-align: center;
+}
+
+h2 {
+    margin-top: 10px;
+    color: #333;
+}
+
+p {
+    color: #777;
+    font-size: 14px;
+}
+
+form {
+    margin-top: 20px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.information_signup {
+    background-color: red;
+    color: white;
+    border-radius: 5px;
+}
+
+input[type="number"],
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box; /* اضافه کردن این خاصیت برای محاسبه درست اندازه‌ها */
+}
+
+.toggle-password {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+}
+
+.ce_button,
+.send-button {
+    width: 80%;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.ce_button {
+    background-color: #a2c046;
+    color: #fff;
+    margin-right: 10px; /* فاصله بین دکمه‌ها */
+}
+
+.send-button {
+    background-color: #f4f4f4;
+    color: black;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px; /* فاصله بالا از دکمه‌ها */
+}
+
+
+/* Media Queries for Responsive Design */
+@media (max-width: 600px) {
+    .password-container {
+        width: 90%; /* تغییر به واحد درصدی */
+        padding: 15px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    p {
+        font-size: 12px;
+    }
+
+    input[type="password"],
+    input[type="number"],
+    input[type="text"],
+    input[type="email"] {
+        padding: 8px;
+    }
+
+    .ce_button,
+    .send-button {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .buttons {
+        flex-direction: column; /* تغییر به جهت عمودی */
+    }
+
+    .send-button {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .ce_button {
+        width: 100%;
+    }
+}

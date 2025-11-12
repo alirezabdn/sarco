@@ -1,0 +1,126 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    direction: rtl; /* تنظیم جهت متن به سمت راست */
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.article-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.article {
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid #33333342;
+    margin-bottom: 20px;
+}
+
+.article h2 {
+    margin-top: 0;
+}
+
+.additional-article {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px; /* فاصله بین کادرها */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.additional-article a {
+    text-decoration: none;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+}
+
+.additional-article a:hover {
+    color: #666;
+    background-color: #f0f0f0;
+}
+
+.additional-article img {
+    width: 80px; /* عرض تصویر */
+    height: auto;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.additional-article span {
+    font-size: 14px;
+    text-align: center;
+}
+
+.sidebar-art {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.sidebar-art ul {
+    list-style-type: none;
+    padding: 0;
+    margin-top: 0;
+}
+
+.sidebar-art ul li {
+    margin-bottom: 10px;
+}
+
+.sidebar-art ul li a {
+    text-decoration: none;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.sidebar-art ul li a:hover {
+    color: #666;
+    background-color: #f0f0f0;
+}
+
+.sidebar-art ul li img {
+    width: 51%; /* عرض تصویر */
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.sidebar-art ul li span {
+    font-size: 14px;
+    text-align: center;
+}
+
+.sidebar-ar{
+    text-align: center;
+}
+
+@media only screen and (min-width: 768px) {
+    .container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .article-container {
+        width: 66%;
+        margin-right: 20px;
+    }
+
+    .sidebar-art {
+        width: 30%;
+        margin-top: 0;
+    }
+}

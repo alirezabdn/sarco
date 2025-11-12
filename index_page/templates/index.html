@@ -1,0 +1,805 @@
+{% load static %}
+{% load humanize %}
+{% load math_filters %}
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarco</title>
+
+    <!-- favicon -->
+    <link rel="shortcut icon" href="{% static 'img/logo.PNG' %}" type="image/x-icon">
+
+    <!-- custom css link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/dropdown.css' %}"/>
+
+    <!-- remixicon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css">
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+
+<div class="overlay" data-overlay></div>
+
+<!--
+  - MODAL
+-->
+<!-- Notification -->
+<div class="modal" data-modal>
+
+    <div class="modal-close-overlay" data-modal-overlay></div>
+
+    <div class="modal-content">
+
+        <button class="modal-close-btn" data-modal-close>
+            <ion-icon name="close-outline"></ion-icon>
+        </button>
+
+        <div class="newsletter-img">
+            <img src="{% static 'assets/images/newsletter.png' %}" alt="subscribe newsletter" width="400" height="400">
+        </div>
+
+        <div class="newsletter">
+
+            <form action="#">
+
+                <div class="newsletter-header">
+
+                    <h3 class="newsletter-title">Subscribe Newsletter.</h3>
+
+                    <p class="newsletter-desc">
+                        Subscribe the <b>Anon</b> to get latest products and discount update.
+                    </p>
+
+                </div>
+
+                <input type="email" name="email" class="email-field" placeholder="Email Address" required>
+
+                <button type="submit" class="btn-newsletter">Subscribe</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!--
+  - NOTIFICATION TOAST
+-->
+
+<div class="notification-toast" data-toast>
+
+    <button class="toast-close-btn" data-toast-close>
+        <ion-icon name="close-outline"></ion-icon>
+    </button>
+
+    <div class="toast-banner">
+        <img src="{% static 'assets/img/3.jpg' %}" alt="Rose Gold Earrings" width="80" height="70">
+    </div>
+
+    <div class="toast-detail">
+
+        <p class="toast-message">
+            Lorem ipsum dolor sit amet.
+        </p>
+
+        <p class="toast-title">
+            Lorem, ipsum dolor.
+        </p>
+
+        <p class="toast-meta">
+            <time datetime="PT2M">2 Minutes</time>
+            ago
+        </p>
+
+    </div>
+
+</div>
+
+
+<!--
+  - HEADER
+-->
+
+<header style="background-color: #88A950;">
+
+    <!-- <div class="header-top">
+
+      <div class="container">
+
+        <ul class="header-social-container">
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+        <div class="header-alert-news">
+          <p>
+            <b>Free Shipping</b>
+            This Week Order Over - $55
+          </p>
+        </div>
+
+        <div class="header-top-actions">
+
+          <select name="currency">
+
+            <option value="usd">USD &dollar;</option>
+            <option value="eur">EUR &euro;</option>
+
+          </select>
+
+          <select name="language">
+
+            <option value="en-US">English</option>
+            <option value="es-ES">Espa&ntilde;ol</option>
+            <option value="fr">Fran&ccedil;ais</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+    </div> -->
+
+    <div class="header-main">
+
+        <div class="container">
+            <nav class="desktop-navigation-menu">
+
+                <div class="container">
+
+                    <ul class="desktop-menu-category-list" style="font-weight: 500;font-size: var(--fs-7);">
+
+                        <li class="menu-category">
+                            <a href="{% url 'main' %}" class="menu-title">صفحه اصلی</a>
+                        </li>
+
+                        <li class="menu-category">
+                            <a class="menu-title"><span class="divider"></span>محصولات</a>
+
+                            <div class="dropdown-panel">
+
+                                <ul class="dropdown-panel-list">
+
+                                    <li class="menu-title">
+                                        <a>پودری</a>
+                                    </li>
+
+                                    <li class="panel-list-item">
+                                        <a href="{% url 'category_products' 10 %}">پودری</a>
+                                    </li>
+
+                                    <li class="panel-list-item">
+                                        <a class="rr3" href="#">
+                                            <img src="{% static 'assets/img/0-0-50__Formica__1Kg.png' %}"
+                                                 alt="headphone collection"
+                                                 style="width: 50%;border: 2px solid #a2c046;">
+                                        </a>
+                                    </li>
+
+                                </ul>
+                                <ul></ul>
+                                <ul class="dropdown-panel-list">
+
+                                    <li class="menu-title">
+                                        <a>مایع</a>
+                                    </li>
+
+                                    <li class="panel-list-item">
+                                        <a href="{% url 'category_products' 11 %}">مایع</a>
+                                    </li>
+                                    <li class="panel-list-item">
+                                        <a class="rr2" href="#">
+                                            <img src="{% static 'assets/img/8-5-8_Formica.png' %}" alt="men's fashion"
+                                                 style="width: 50%;border: 2px solid #a2c046;">
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+
+
+                        <li class="menu-category">
+                            <a href="{% url 'cart_summary' %}" class="menu-title shopping_cart"><i class="ri-shopping-cart-line"></i><span class="divider"></span></a>
+                        </li>
+                        {% if user.is_authenticated %}
+                            <div class="dropdown">
+                                <input type="checkbox" id="toggleDropdown"/>
+                                <label for="toggleDropdown" class="dropbtn">
+                                    <img
+                                            src="{% static 'assets/images/icons/circle-user-regular.svg' %}"
+                                            alt="Profile"
+                                            class="profile-img"
+                                    />
+                                    <span class="username">{{ user.username }}</span>
+                                    <span class="arrow"><i class="ri-arrow-down-line"></i></span>
+                                </label>
+                                <div class="dropdown-content">
+                                    <a class="dropdown_a" href="{% url "password_change" %}"><span class="icon"><i
+                                            style="margin: 0 0 0 15px;" class="ri-lock-line"></i></span>تغیر پسورد</a>
+                                    <a class="dropdown_a" href="{% url 'cart_summary' %}">
+                      <span class="icon">
+                          <i style="margin: 0 0 0 15px;" class="ri-shopping-cart-line"></i>
+                      </span>
+                                        سبد خرید
+                                        {#                                        <span class="badge bg-dark text-white ms-1"</span>#}
+                                    </a>
+
+                                    <hr/>
+                                    <a href="{% url 'logout' %}"><span class="icon"><i
+                                            class="ri-logout-box-line"></i></span>خروج</a>
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="header-user-actions">
+                                <button class="action-btn">
+                                    <a class="login_hea" href="{% url 'login' %}"><span class="divider"></span>ورود</a>
+                                </button>
+                                <button class="action-btn">
+                                    <a class="login_hea" href="{% url 'signup' %}"><span class="divider"></span>ثبت نام</a>
+                                </button>
+                            </div>
+                        {% endif %}
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                            aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+
+                    </ul>
+
+                </div>
+
+            </nav>
+
+
+            <div class="header-search-container">
+
+                <input type="search" name="search" class="search-field" placeholder="جستجو کنید...">
+
+                <button class="search-btn">
+                    <ion-icon name="search-outline"></ion-icon>
+                </button>
+
+            </div>
+            <div class="inp">
+                <p class="inp1">شماره پشتیبانی: 09000000</p>
+                <p class="inp2">پشتیبانی آنلاین ۲۴/۷</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    {% include 'mobile_bottom_navigation.html' %}
+
+    {% include 'mobile_navigation_menu.html' %}
+
+</header>
+
+
+<!--
+  - MAIN
+-->
+
+<main>
+    <div class="sde">
+        <a href="{% url 'Home' %}" class="header-logo">
+            <img class="header-rr" src="{% static 'assets/img/Formica.PNG' %}" alt="Anon's logo" width="120"
+                 height="36">
+        </a>
+        <div></div>
+    </div>
+    <br>
+
+    <!--
+      - BANNER
+    -->
+    <div class="story-bar">
+        {% for story in stories %}
+            <div class="story-item">
+                <div class="story-circle"
+                     onclick="openStory('{{ story.media.url }}', {{ story.is_video|yesno:'true,false' }})">
+                    <img src="{{ story.thumbnail.url }}" alt="{{ story.title }}">
+                </div>
+                <div class="story-info">
+                    <span class="icon"></span> {{ story.title }}
+                    {% if story.rating %}
+                        <span class="icon"></span> {{ story.rating }}
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div id="storyModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeStory()">×</span>
+            <div id="storyContent"></div>
+        </div>
+    </div>
+
+    <script>
+        function openStory(mediaUrl, isVideo) {
+            const previousVideos = document.querySelectorAll('#storyContent video');
+            previousVideos.forEach(video => {
+                video.pause();
+                video.currentTime = 0;
+            });
+
+            const content = isVideo
+                ? `<video controls autoplay><source src="${mediaUrl}" type="video/mp4"></video>`
+                : `<img src="${mediaUrl}">`;
+
+            document.getElementById('storyContent').innerHTML = content;
+            document.getElementById('storyModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeStory() {
+            const videos = document.querySelectorAll('#storyContent video');
+            videos.forEach(video => {
+                video.pause();
+                video.currentTime = 0;
+            });
+
+            document.getElementById('storyModal').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+    </script>
+
+    <div class="container">
+
+        <div class="slider">
+            <div class="list">
+                <div class="item">
+                    <img src="{% static 'assets/img/Header_1.jpg' %}" alt="">
+                </div>
+                <div class="item">
+                    <img src="{% static 'assets/img/Header_1 (2).jpg' %}" alt="">
+                </div>
+                <div class="item">
+                    <img src="{% static 'assets/img/Header_1 (3).jpg' %}" alt="">
+                </div>
+                <div class="item">
+                    <img src="{% static 'assets/img/Header_1 (4).jpg' %}" alt="">
+                </div>
+            </div>
+            <div class="buttons">
+                <button id="prev"><</button>
+                <button id="next">></button>
+            </div>
+            <ul class="dots">
+                <li class="active"></li>
+                <li></li>
+                <li></li>
+                <li></li>
+            </ul>
+        </div>
+
+    </div>
+
+    </div>
+
+
+    <!--
+      - CATEGORY
+    -->
+
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+
+
+    <!--
+      - PRODUCT
+    -->
+
+    <div class="product-container">
+
+        <div class="container">
+
+
+            <!--
+              - SIDEBAR
+            -->
+
+            <div class="sidebar  has-scrollbar" data-mobile-menu>
+                {% include 'sidebar-category.html' %}
+
+                <div class="product-showcase">
+                    <div class="showcase-wrapper">
+                        <div class="showcase-container">
+                            <h3 class="showcase-heading"
+                                style="overflow-x: auto; white-space: nowrap; padding-bottom: 10px;">تخفیفات</h3>
+                            {% include 'Discounts.html' %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="product-box">
+
+
+                <!--
+                  - PRODUCT FEATURED
+                -->
+
+                {% if discounts %}
+                    <div class="product-featured">
+                        <h2 class="title">تخفیفات روزانه</h2>
+
+                        <div class="showcase-wrapper has-scrollbar">
+                            {% for discount in discounts %}
+                                <div class="showcase-container"
+                                     onclick="window.location.href='{{ discount.get_absolute_url }}'">
+                                    <div class="showcase">
+                                        <div class="showcase-banner">
+                                            <img src="{{ discount.image.url }}" alt="{{ discount.title }}"
+                                                 class="showcase-img"/>
+                                        </div>
+
+                                        <div class="showcase-content">
+                                            <a href="{{ discount.get_absolute_url }}">
+                                                <h3 class="showcase-title">{{ discount.title }}</h3>
+                                            </a>
+
+                                            <p class="showcase-desc">
+                                                {{ discount.description|default:"No description available." }}
+                                            </p>
+
+                                            <div class="price-box">
+                                                <p class="price">${{ discount.discount_price }}</p>
+                                                <del>${{ discount.original_price }}</del>
+                                            </div>
+
+                                            <button id="buy-button-{{ discount.id }}" class="add-cart-btn">اضافه کردن به
+                                                سبد خرید
+                                            </button>
+
+                                            <div class="countdown-box">
+                                                <p class="countdown-desc">اتمام تخفیف در:</p>
+
+                                                <div class="countdown" id="countdown-{{ discount.id }}">
+                                                    <div class="countdown-content">
+                                                        <p id="seconds-{{ discount.id }}" class="display-number">00</p>
+                                                        <p class="display-text">Sec</p>
+                                                    </div>
+                                                    <div class="countdown-content">
+                                                        <p id="minutes-{{ discount.id }}" class="display-number">59</p>
+                                                        <p class="display-text">Min</p>
+                                                    </div>
+                                                    <div class="countdown-content">
+                                                        <p id="hours-{{ discount.id }}" class="display-number">24</p>
+                                                        <p class="display-text">Hours</p>
+                                                    </div>
+                                                    <div class="countdown-content">
+                                                        <p id="days-{{ discount.id }}" class="display-number">360</p>
+                                                        <p class="display-text">Days</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <script>
+                                    const endTime{{ discount.id }} = new Date("{{ discount.end_time|date:'Y-m-d\\TH:i:s' }}").getTime();
+
+                                    function updateCountdown{{ discount.id }}() {
+                                        const now = new Date().getTime();
+                                        const timeLeft = endTime{{ discount.id }} - now;
+
+                                        if (timeLeft <= 0) {
+                                            document.getElementById("countdown-{{ discount.id }}").innerHTML = "Offer Expired!";
+                                            document.getElementById("buy-button-{{ discount.id }}").classList.add("disabled");
+                                            document.getElementById("buy-button-{{ discount.id }}").textContent = "Expired";
+                                            return;
+                                        }
+
+                                        const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                                        const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                                        const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                                        const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+                                        document.getElementById("days-{{ discount.id }}").textContent = days.toString().padStart(2, "0");
+                                        document.getElementById("hours-{{ discount.id }}").textContent = hours.toString().padStart(2, "0");
+                                        document.getElementById("minutes-{{ discount.id }}").textContent = minutes.toString().padStart(2, "0");
+                                        document.getElementById("seconds-{{ discount.id }}").textContent = seconds.toString().padStart(2, "0");
+                                    }
+
+                                    setInterval(updateCountdown{{ discount.id }}, 1000);
+                                    updateCountdown{{ discount.id }}();
+                                </script>
+                            {% endfor %}
+
+                        </div>
+                    </div>
+                {% else %}
+
+                {% endif %}
+
+
+
+
+                <!--
+                  - PRODUCT GRID
+                -->
+
+                <div class="product-main">
+
+                    <h2 class="title">محصولات</h2>
+
+                    <div class="product-grid">
+                        {% for item in products|slice:":12" %}
+                            {% with item.variants.first as variant %}  <!-- اولین Variant محصول را انتخاب می‌کنیم -->
+                                <div class="showcase">
+                                    <div class="showcase-banner">
+                                        <a style="cursor: pointer" href="{% url 'product' item.id %}">
+                                            <img src="{{ item.picture.url }}" alt="Mens Winter Leathers Jackets"
+                                                 width="300" class="product-img default">
+                                            <img src="{{ item.picture.url }}" alt="Mens Winter Leathers Jackets"
+                                                 width="300" class="product-img hover">
+                                        </a>
+                                        {% if variant.is_sale and variant.price_varient > 0 %}
+                                            {% with discount_percent=100|floatformat:2|mul:variant.sale_price_varient|div:variant.price_varient|sub:100|absolute_value %}
+                                                <p class="showcase-badge">{{ discount_percent|floatformat:0 }}%</p>
+                                            {% endwith %}
+
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="showcase-content">
+                                        <a href="{% url 'product' item.id %}"
+                                           class="showcase-category">{{ item.name }}</a>
+                                        <a href="{% url 'product' item.id %}">
+                                            <h3 class="showcase-title">{{ item.description }}</h3>
+                                        </a>
+                                        <div class="showcase-rating">
+                                            {% with ''|center:item.star as range %}
+                                                {% for _ in range %}
+                                                    <ion-icon name="star"></ion-icon>
+                                                {% endfor %}
+                                            {% endwith %}
+                                        </div>
+                                        <div class="price-box">
+                                            {% if variant.is_sale %}  <!-- اگر محصول تخفیف دارد -->
+                                                <strike>
+                                                    <p class="price" style="color: var(--salmon-pink);">
+                                                        {{ variant.price_varient | intcomma }} تومان  <!-- قیمت اصلی -->
+                                                    </p>
+                                                </strike>
+                                                <p class="price">{{ variant.sale_price_varient | intcomma }} تومان</p>
+                                                <!-- قیمت تخفیفی -->
+                                            {% else %}  <!-- اگر محصول تخفیف ندارد -->
+                                                <p class="price" style="color: var(--salmon-pink);">
+                                                    {{ variant.price_varient | intcomma }} تومان  <!-- قیمت اصلی -->
+                                                </p>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endwith %}
+                        {% endfor %}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!--
+      - TESTIMONIALS, CTA & SERVICE
+    -->
+
+    <div>
+
+        <div class="container">
+
+            <div class="testimonials-box">
+
+                <!--
+                  - TESTIMONIALS
+                -->
+
+                <div class="testimonial">
+
+
+
+                </div>
+
+
+                <!--
+                  - CTA
+                -->
+
+                <div class="cta-container">
+
+                    <img src="{% static 'assets/img/Photo.jpg' %}" alt="summer collection" class="cta-banner">
+
+                    <a href="#" class="cta-content">
+
+                        <p class="discount">25% Discount</p>
+
+                        <h2 class="cta-title">Summer collection</h2>
+
+                        <p class="cta-text">Starting @ $10</p>
+
+                        <button class="cta-btn">Shop now</button>
+
+                    </a>
+
+                </div>
+
+
+                <!--
+                  - SERVICE
+                -->
+
+                <div class="service">
+
+                    <h2 class="title">خدمات ما</h2>
+
+                    <div class="service-container">
+
+                        <a href="#" class="service-item">
+
+                            <div class="service-icon">
+                                <i class="ri-truck-line"></i>
+                            </div>
+
+                            <div class="service-content">
+
+                                <h3 class="service-title">ارسال رایگان</h3>
+                                <p class="service-desc">پست جمهوری اسلامی ایران</p>
+
+                            </div>
+
+                        </a>
+
+
+
+                        <a href="#" class="service-item">
+
+                            <div class="service-icon">
+                                <i class="ri-shield-check-line"></i>
+                            </div>
+
+                            <div class="service-content">
+
+                                <h3 class="service-title">پرداخت امن</h3>
+                                <p class="service-desc">امنیت کامل در پرداخت</p>
+
+                            </div>
+
+                        </a>
+
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!--
+      - BLOG
+    -->
+
+
+</main>
+
+
+<!--
+  - FOOTER
+-->
+
+<footer>
+    {% include 'footer.html' %}
+</footer>
+
+<script>
+    // افزودن JavaScript برای نمایش نتایج جستجو بدون لود مجدد صفحه
+    document.getElementById('search-form').addEventListener('submit', function (event) {
+        event.preventDefault(); // جلوگیری از ارسال فرم و بارگذاری مجدد صفحه
+
+        let query = document.getElementById('search-bar').value; // گرفتن مقدار جستجو
+        if (query.trim() !== '') {
+            // ارسال درخواست به سرور برای جستجو
+            fetch(`/shop/search/?search=${query}`)
+                .then(response => response.json())
+                .then(data => {
+                    const resultsContainer = document.getElementById('search-results');
+                    resultsContainer.innerHTML = ''; // پاک کردن نتایج قبلی
+
+                    if (data.products.length > 0) {
+                        let resultsHtml = '<ul>';
+                        data.products.forEach(product => {
+                            resultsHtml += `<li><a href="/shop/product/${product.pk}">${product.name}</a></li>`;
+                        });
+                        resultsHtml += '</ul>';
+                        resultsContainer.innerHTML = resultsHtml;
+                        resultsContainer.style.display = 'block'; // نمایش کادر نتایج
+                    } else {
+                        resultsContainer.innerHTML = '<p>محصولی پیدا نشد.</p>';
+                        resultsContainer.style.display = 'block'; // نمایش کادر نتایج
+                    }
+                })
+                .catch(error => console.error('Error fetching search results:', error));
+        }
+    });
+
+</script>
+<!-- slider -->
+<script src="{% static 'assets/js/app.js' %}"></script>
+<!--
+  - custom js link
+-->
+<script src="{% static 'assets/js/script.js' %}"></script>
+
+
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+<!-- dropdown -->
+<script src="{% static 'assets/js/dropdown.js' %}"></script>
+
+</body>
+
+</html>

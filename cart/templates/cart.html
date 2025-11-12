@@ -1,0 +1,376 @@
+{% load static %}
+{% load humanize %}
+{% load custom_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sarco</title>
+
+    <!--
+    - favicon
+  -->
+    <link rel="shortcut icon" href="{% static 'img/logo.PNG' %}" type="image/x-icon"/>
+
+    <!--
+    - custom css link
+  -->
+
+    <link rel="stylesheet" href="{% static 'assets/css/cart.css' %}"/>
+    <link rel="stylesheet" href="{% static 'assets/css/cart2.css' %}"/>
+    <link rel="stylesheet" href="{% static 'assets/css/dropdown.css' %}"/>
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}"/>
+
+    <!--
+    - google font link
+  -->
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+            rel="stylesheet"
+    />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+<div class="overlay" data-overlay></div>
+
+<!--
+- MODAL
+-->
+<!-- Notification -->
+<div class="modal" data-modal>
+    <div class="modal-close-overlay" data-modal-overlay></div>
+
+    <div class="modal-content">
+        <button class="modal-close-btn" data-modal-close>
+            <ion-icon name="close-outline"></ion-icon>
+        </button>
+
+        <div class="newsletter-img">
+            <img
+                    src="{% static 'assets/images/newsletter.png' %}"
+                    alt="subscribe newsletter"
+                    width="400"
+                    height="400"
+            />
+        </div>
+
+        <div class="newsletter">
+            <form action="#">
+                <div class="newsletter-header">
+                    <h3 class="newsletter-title">Subscribe Newsletter.</h3>
+
+                    <p class="newsletter-desc">
+                        Subscribe the <b>Anon</b> to get latest products and discount
+                        update.
+                    </p>
+                </div>
+
+                <input
+                        type="email"
+                        name="email"
+                        class="email-field"
+                        placeholder="Email Address"
+                        required
+                />
+
+                <button type="submit" class="btn-newsletter">Subscribe</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--
+- NOTIFICATION TOAST
+-->
+
+<div class="notification-toast" data-toast>
+
+    <button class="toast-close-btn" data-toast-close>
+        <ion-icon name="close-outline"></ion-icon>
+    </button>
+
+    <div class="toast-banner">
+        <img src="{% static 'assets/img/3.jpg' %}" alt="Rose Gold Earrings" width="80" height="70">
+    </div>
+
+    <div class="toast-detail">
+
+        <p class="toast-message">
+            Lorem ipsum dolor sit amet.
+        </p>
+
+        <p class="toast-title">
+            Lorem, ipsum dolor.
+        </p>
+
+        <p class="toast-meta">
+            <time datetime="PT2M">2 Minutes</time>
+            ago
+        </p>
+
+    </div>
+
+</div>
+
+<!--
+- HEADER
+-->
+
+{% include 'header.html' %}
+
+<!--
+- MAIN
+-->
+
+<section class="cart section--lg container" style="direction: ltr">
+
+    <div class="table__container">
+        <table class="table">
+            <tr>
+                <th>عکس محصول</th>
+                <th>اسم محصول</th>
+                <th>قیمت محصول</th>
+                <th>نوع محصول</th>
+                <th>تعداد محصول</th>
+                <th>ویرایش محصول</th>
+                <th>حذف</th>
+            </tr>
+            <br><br><br><br>
+            {% if products_details %}
+                {% for product_detail in products_details %}
+                    <tr>
+                        <td><img src="{{ product_detail.product.picture.url }}" class="table__img"></td>
+                        <td><h3 class="table__title">{{ product_detail.product.name }}</h3></td>
+                        <td>
+                            <span class="table__price">
+                                {% if product_detail.sale_price > 0 %}
+                                    {{ product_detail.price | intcomma }} تومان
+                                    <small><strike>{{ product_detail.original_price | intcomma }} تومان</strike></small>
+                                {% else %}
+                                    {{ product_detail.price | intcomma }} تومان
+                                {% endif %}
+                            </span>
+                        </td>
+                        <td>
+                        <span class="table__variant">
+                            {{ product_detail.variant.weight_or_volume }}  <!-- نمایش نوع محصول -->
+                        </span>
+                        </td>
+                        <td>
+                        <span class="table__subtotal">
+                            <select class="form-select select-cart" id="select{{ product_detail.product.id }}">
+                                {% for i in "12345" %}
+                                    <option value="{{ i }}"
+                                            {% if product_detail.selected_qty == i|add:"0" %}selected{% endif %}>
+                                        {{ i }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </span>
+                        </td>
+                        <td>
+                            <button type="button" data-index="{{ product_detail.product.id }}" class="btn update-cart">
+                                ویرایش
+                            </button>
+                        </td>
+                        <td>
+                            <button type="button" data-index="{{ product_detail.product.id }}" class="delete-product">
+                                حذف
+                            </button>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <br><br><br>
+                <center><p class="container" style="font-size: 27px;margin-bottom: 70px;">سبد خرید شما خالی است</p>
+                </center>
+            {% endif %}
+        </table>
+    </div>
+
+
+    <div class="cart__actions">
+        <a href="" class="btn flex btn--md">
+            <i class="ri-refresh-line"></i>بروزرسانی سبد خرید
+        </a>
+
+        <a href="" class="btn flex btn--md">
+            <i class="ri-shopping-cart-2-line"></i>ادامه خرید
+        </a>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="cart__group grid">
+        <div class="cart__total">
+            <h3 class="section__title">قیمت نهایی</h3>
+            <table class="cart__total-table">
+                <tr>
+                    <td><span class="cart__total-title">جمع کل سفارشات</span></td>
+                    <td><span class="cart__total-price">{{ total| intcomma }}</span></td>
+                </tr>
+            </table>
+        </div>
+        <div class="cart__total">
+            <h3 class="section__title">جزعیات خرید</h3>
+            <table class="cart__total-table">
+                <thead>
+                <tr>
+                    <th>محصول</th>
+                    <th>تعداد</th>
+                    <th>قیمت واحد</th>
+                    <th>قیمت کل</th>
+                </tr>
+                </thead>
+                <!-- حلقه for برای محصولات -->
+                {% for item in products_details %}
+                    <tr>
+                        <td><span class="cart__total-title">{{ item.product.name }}</span></td>
+                        <td><span class="cart__total-price">{{ item.quantity }}</span></td>
+                        <td><span class="cart__total-price">{{ item.price|intcomma }}</span></td>
+                        <td><span class="cart__total-price">{{ item.total_price|intcomma }}</span></td>
+                    </tr>
+                {% endfor %}
+            </table>
+            <a href="checkout.html" class="btn flex btn--md">
+                <i class="ri-mail-check-line"></i> Procces to check
+            </a>
+        </div>
+    </div>
+    <br>
+    <div class="delivery-options">
+        <div class="delivery-card">
+            <div class="delivery-icon">🚚</div>
+            <div class="delivery-title">ارسال با پیک</div>
+            <div class="delivery-desc">این گزینه، از بالای یک مبلغی حذف شده و ارسال رایگان می‌شود</div>
+        </div>
+
+        <div class="delivery-card">
+            <div class="delivery-icon">📦</div>
+            <div class="delivery-title">ارسال با تیپاکس</div>
+            <div class="delivery-desc">ارسال سریع به تمام نقاط ایران با تیپاکس</div>
+        </div>
+    </div>
+</section>
+
+<!--
+- FOOTER
+-->
+
+<footer>
+    {% include 'footer.html' %}
+</footer>
+
+<!--=============== Ajax for add to shop cart ===============-->
+<script>
+    $(document).on('click', '.update-cart', function (e) {
+        e.preventDefault();
+
+        var productid = $(this).data('index')
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'cart_update' %}",
+            data: {
+                product_id: $(this).data('index'),
+                product_qty: $('#select' + productid + ' option:selected').text(),
+                csrfmiddlewaretoken: '{{ csrf_token }}',
+                action: 'post'
+            },
+
+            success: function (json) {
+                //console.log(json)
+                //document.getElementById('cart_quantity').textContent = json.qty
+                location.reloaded()
+            },
+
+            error: function (xhr, errmsg, err) {
+
+            }
+        })
+    })
+
+    $(document).on('click', '.delete-product', function (e) {
+        e.preventDefault();
+
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'cart_delete' %}",
+            data: {
+                product_id: $(this).data('index'),
+                csrfmiddlewaretoken: '{{ csrf_token }}',
+                action: 'post'
+            },
+
+            success: function (json) {
+                //console.log(json)
+                //document.getElementById('cart_quantity').textContent = json.qty
+                location.reloaded()
+            },
+
+            error: function (xhr, errmsg, err) {
+
+            }
+        })
+    })
+</script>
+<script>
+    document.getElementById('add-cart').addEventListener('click', function () {
+        var productId = this.value;
+        var productQty = document.getElementById('cart-select-product').value;
+        var productVariant = document.getElementById('cart-qty').value;
+
+        fetch('/cart/add/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({
+                'product_id': productId,
+                'product_qty': productQty,
+                'product_type': productVariant
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert(data.error);
+                } else {
+                    // به‌روزرسانی تعداد آیتم‌های سبد خرید در نوار بالای صفحه
+                    document.getElementById('cart-qty').innerText = data.qty;
+                }
+            });
+    });
+</script>
+<!-- slider -->
+<script src="{% static "assets/js/app.js" %}"></script>
+<!--
+- custom js link
+-->
+<script src="{% static "assets/js/script.js" %}"></script>
+
+<!--
+- ionicon link
+-->
+<script
+        type="module"
+        src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+></script>
+<script
+        nomodule
+        src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
+></script>
+<script src="{% static "assets/js/dropdown.js" %}"></script>
+</body>
+</html>

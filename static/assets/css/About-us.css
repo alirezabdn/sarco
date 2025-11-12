@@ -1,0 +1,236 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* کانتینر اصلی فرم */
+.customPageContainer {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    width: 100%;
+    max-width: 1000px;
+    flex-wrap: wrap;
+}
+
+/* کانتینر فرم */
+.customFormContainer {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+/* عنوان فرم */
+.customFormTitle {
+    font-size: 1.5rem;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* گروه‌های فرم */
+.customFormGroup {
+    margin-bottom: 20px;
+}
+
+/* لیبل‌ها */
+.customFormLabel {
+    display: block;
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+/* اینپوت‌ها */
+.customFormInput,
+.customFormTextarea,
+.customCaptchaInput {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    color: #333;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.customFormInput:focus,
+.customFormTextarea:focus,
+.customCaptchaInput:focus {
+    border-color: #4CAF50;
+}
+
+/* textarea */
+.customFormTextarea {
+    height: 100px;
+    resize: none;
+}
+
+/* کپچا */
+.customFormCaptcha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.customCaptchaImage {
+    width: 100px;
+    height: 40px;
+    background-color: #ddd; /* فقط برای نمایش placeholder */
+}
+
+.customCaptchaInput {
+    flex: 1;
+}
+
+/* دکمه ارسال */
+.customFormSubmitBtn {
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.customFormSubmitBtn:hover {
+    background-color: #45a049;
+}
+
+/* کانتینر اطلاعات اضافی */
+.customInfoContainer {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* آیتم‌های اطلاعات */
+.customInfoItem {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.social-med{
+    display: flex;
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+/* لیبل اطلاعات */
+.customInfoLabel {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+/* مقدار اطلاعات */
+.customInfoValue {
+    font-size: 0.95rem;
+    color: #333;
+}
+
+/* رسپانسیو کردن برای دستگاه‌های مختلف */
+@media (max-width: 768px) {
+    .customPageContainer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .customFormContainer,
+    .customInfoContainer {
+        max-width: 90%;
+    }
+
+    .customFormTitle {
+        font-size: 1.3rem;
+    }
+
+    .customFormLabel,
+    .customInfoLabel {
+        font-size: 0.9rem;
+    }
+
+    .customFormInput,
+    .customFormTextarea,
+    .customCaptchaInput,
+    .customInfoValue {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+
+    .customFormSubmitBtn {
+        font-size: 1rem;
+        padding: 10px;
+    }
+
+    .customCaptchaImage {
+        width: 80px;
+        height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .customFormContainer,
+    .customInfoContainer {
+        padding: 15px;
+        max-width: 100%;
+    }
+
+    .customFormTitle {
+        font-size: 1.1rem;
+    }
+
+    .customFormLabel,
+    .customInfoLabel {
+        font-size: 0.85rem;
+    }
+
+    .customFormInput,
+    .customFormTextarea,
+    .customCaptchaInput,
+    .customInfoValue {
+        font-size: 0.85rem;
+        padding: 6px;
+    }
+
+    .customFormSubmitBtn {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+
+    .customFormCaptcha {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .customCaptchaImage {
+        width: 100%;
+        max-width: 120px;
+        height: 40px;
+        margin-bottom: 10px;
+    }
+
+    .customCaptchaInput {
+        width: 100%;
+    }
+}

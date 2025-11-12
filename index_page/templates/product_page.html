@@ -1,0 +1,722 @@
+{% load static %}
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarco</title>
+
+    <!--
+      - favicon
+    -->
+    <link
+            rel="shortcut icon"
+            href="{% static 'img/logo.PNG' %}"
+            type="image/x-icon"
+    />
+
+    <!--
+      - custom css link
+    -->
+    <link rel="stylesheet" href="{% static 'assets/css/product_page.css' %}"/>
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}"/>
+    <link rel="stylesheet" href="{% static 'assets/css/dropdown.css' %}"/>
+    <link rel="stylesheet" href="{% static 'assets/css/buy.css' %}"/>
+
+    <!--
+      - google font link
+    -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.5.0/remixicon.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightslider/1.1.6/css/lightslider.css">
+
+
+<div class="overlay" data-overlay></div>
+
+<!--
+  - MODAL
+-->
+<!-- Notification -->
+<div class="modal" data-modal>
+
+    <div class="modal-close-overlay" data-modal-overlay></div>
+
+    <div class="modal-content">
+
+        <button class="modal-close-btn" data-modal-close>
+            <ion-icon name="close-outline"></ion-icon>
+        </button>
+
+        <div class="newsletter-img">
+            <img src="{% static 'assets/images/newsletter.png' %}" alt="subscribe newsletter" width="400" height="400">
+        </div>
+
+        <div class="newsletter">
+
+            <form action="#">
+
+                <div class="newsletter-header">
+
+                    <h3 class="newsletter-title">Subscribe Newsletter.</h3>
+
+                    <p class="newsletter-desc">
+                        Subscribe the <b>Anon</b> to get latest products and discount update.
+                    </p>
+
+                </div>
+
+                <input type="email" name="email" class="email-field" placeholder="Email Address" required>
+
+                <button type="submit" class="btn-newsletter">Subscribe</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!--
+  - NOTIFICATION TOAST
+-->
+<div class="notification-toast" data-toast>
+
+    <button class="toast-close-btn" data-toast-close>
+        <ion-icon name="close-outline"></ion-icon>
+    </button>
+
+    <div class="toast-banner">
+        <img src="{% static 'assets/img/3.jpg' %}" alt="Rose Gold Earrings" width="80" height="70">
+    </div>
+
+    <div class="toast-detail">
+
+        <p class="toast-message">
+            Lorem ipsum dolor sit amet.
+        </p>
+
+        <p class="toast-title">
+            Lorem, ipsum dolor.
+        </p>
+
+        <p class="toast-meta">
+            <time datetime="PT2M">2 Minutes</time>
+            ago
+        </p>
+
+    </div>
+
+</div>
+
+
+<!--
+  - HEADER
+-->
+
+{% include 'header.html' %}
+
+
+<!--
+  - MAIN
+-->
+
+<main>
+
+
+    <!--
+      - BANNER
+    -->
+
+    <div class="banner">
+
+        <div class="container">
+
+        </div>
+
+    </div>
+
+
+    <!--
+      - CATEGORY
+    -->
+
+    <div class="category">
+
+    </div>
+
+
+    <!--
+      - PRODUCT
+    -->
+
+    <div class="product-container">
+
+        <div class="container">
+
+
+            <!--
+              - SIDEBAR
+            -->
+
+            <div class="card-wrapper">
+                <div class="sde">
+                    <a href="{% url 'Home' %}" class="header-logo">
+                        <img class="header-rr" src="{% static 'assets/img/Formica.PNG' %}" alt="Anon's logo" width="120"
+                             height="36">
+                    </a>
+                </div>
+                <div class="card">
+                    <!-- card left -->
+                    <div class="product-imgs" style="direction: ltr;height: 100%;">
+                        <div class="img-display">
+                            <div class="img-showcase">
+                                {% if product.picture %}
+                                    <img src="{{ product.picture.url }}" alt="{{ product.name }} image" class="active"/>
+                                {% endif %}
+                                {% if product.picture_2 %}
+                                    <img src="{{ product.picture_2.url }}" alt="{{ product.name }} image"/>
+                                {% endif %}
+                                {% if product.picture_3 %}
+                                    <img src="{{ product.picture_3.url }}" alt="{{ product.name }} image"/>
+                                {% endif %}
+                                {% if product.picture_4 %}
+                                    <img src="{{ product.picture_4.url }}" alt="{{ product.name }} image"/>
+                                {% endif %}
+                            </div>
+                            <div class="img-controls">
+                                <button class="prev-btn"><i class="ri-arrow-left-double-fill"></i></button>
+                                <button class="next-btn"><i class="ri-arrow-right-double-fill"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Thumbnail gallery -->
+                        <div class="img-select">
+                            {% if product.picture %}
+                                <div class="img-item"><img src="{{ product.picture.url }}" data-index="0"/></div>
+                            {% endif %}
+                            {% if product.picture_2 %}
+                                <div class="img-item"><img src="{{ product.picture_2.url }}" data-index="1"/></div>
+                            {% endif %}
+                            {% if product.picture_3 %}
+                                <div class="img-item"><img src="{{ product.picture_3.url }}" data-index="2"/></div>
+                            {% endif %}
+                            {% if product.picture_4 %}
+                                <div class="img-item"><img src="{{ product.picture_4.url }}" data-index="3"/></div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function () {
+                            const images = document.querySelectorAll(".img-showcase img");
+                            const prevBtn = document.querySelector(".prev-btn");
+                            const nextBtn = document.querySelector(".next-btn");
+                            const thumbnailItems = document.querySelectorAll(".img-item img");
+                            let currentIndex = 0;
+
+                            function showImage(index) {
+                                images.forEach(img => img.classList.remove("active"));
+                                images[index].classList.add("active");
+                                currentIndex = index;
+                            }
+
+                            // کنترل دکمه بعدی
+                            nextBtn.addEventListener("click", function () {
+                                currentIndex = (currentIndex + 1) % images.length;
+                                showImage(currentIndex);
+                            });
+
+                            // کنترل دکمه قبلی
+                            prevBtn.addEventListener("click", function () {
+                                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                                showImage(currentIndex);
+                            });
+
+                            // کلیک روی تامنیل‌ها
+                            thumbnailItems.forEach((thumbnail, index) => {
+                                thumbnail.addEventListener("click", function () {
+                                    showImage(index);
+                                });
+                            });
+
+                            // نمایش تصویر اولیه
+                            showImage(0);
+                        });
+                    </script>
+
+                    <!-- card right -->
+                    <div class="product-content">
+                        <h2 class="product-title">
+                            {{ product.name }} <span class="category-name">({{ product.category.name }})</span>
+                        </h2>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-detail">
+                            <p>{{ product.description_in_product_page|linebreaksbr }}</p>
+                        </div>
+
+                        <div class="purchase-info">
+
+                            <!-- <p class="input_rt">
+                              تعداد:
+                              <input id="cart-qty" type="number" min="0" value="1" />
+                            </p> -->
+                            <div class="buy-purvhase-info">
+                                <div class="right_footer_desproduct">
+                                    <!-- ردیف اول - فقط قیمت -->
+                                    <div class="row">
+                                        <div class="col col-price">
+                                            <div class="product-price" id="price-container">
+                                                {% if variants %}
+                                                    <p id="price-display">قیمت:
+                                                        <span id="price-value">{{ variants.first.price_varient }}</span>
+                                                    </p>
+                                                {% else %}
+                                                    <p id="price-display">قیمت: موجود نیست</p>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- ردیف دوم - دکمه، نوع محصول و تعداد -->
+                                    <div class="row2">
+                                        <div class="col col-button">
+                                            <div class="cart-actions-container">
+                                                <button class="btn" id="purchase-button">
+                                                    افزودن به سبد خرید
+                                                    <i class="fas fa-chevron-down"></i>
+                                                </button>
+
+                                                <div class="cart-actions-dropdown" id="cart-actions-dropdown">
+                                                    <a href="{% url 'cart_summary' %}" class="dropdown-item">
+                                                        <i class="fas fa-shopping-basket"></i> مشاهده سبد خرید
+                                                    </a>
+                                                    <form method="post" class="dropdown-item-form">
+                                                        {% csrf_token %}
+                                                        <button type="button" class="dropdown-item-button"
+                                                                value="{{ product.id }}" id="add-cart">
+                                                            <i class="fas fa-shopping-cart"></i> افزودن به سبد خرید
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col col-variant">
+                                            <select class="form-select" id="cart-qty" onchange="updateSelection()">
+                                                {% for variant in variants %}
+                                                    <option value="{{ variant.id }}"
+                                                            data-price="{{ variant.price_varient }}"
+                                                            data-sale-price="{{ variant.sale_price_varient }}">
+                                                        {{ variant.weight_or_volume }}
+                                                    </option>
+                                                {% empty %}
+                                                    <option disabled>موجود نیست</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                        <div class="col col-quantity">
+                                            <select class="form-select" id="cart-select-product"
+                                                    onchange="updateSelection()">
+                                                <option value="" disabled selected>تعداد</option>
+                                                <option value="1">۱</option>
+                                                <option value="2">۲</option>
+                                                <option value="3">۳</option>
+                                                <option value="4">۴</option>
+                                                <option value="5">۵</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="left_footer_desproduct">
+                                    <span class="selected-count" id="selected-count"></span>
+                                </div>
+                            </div>
+
+                            <script>
+                                // تابع برای فرمت کردن اعداد با کاما
+                                function formatNumberWithComma(number) {
+                                    return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                                }
+
+                                // به‌روزرسانی قیمت بر اساس انتخاب نوع محصول
+                                document.getElementById('cart-qty').addEventListener('change', function () {
+                                    var selectedOption = this.options[this.selectedIndex];
+                                    var price = parseInt(selectedOption.getAttribute('data-price'));
+                                    var salePrice = parseInt(selectedOption.getAttribute('data-sale-price'));
+
+                                    // اگر محصول تخفیف داشته باشد، قیمت تخفیفی نمایش داده می‌شود
+                                    if (salePrice > 0) {
+                                        document.getElementById('price-display').innerHTML =
+                                            `قیمت:
+                                         <span class="original-price">
+                                             <strike>${formatNumberWithComma(price)} تومان</strike>
+                                         </span>
+                                         ${formatNumberWithComma(salePrice)} تومان`;
+                                    } else {
+                                        document.getElementById('price-display').innerHTML =
+                                            `قیمت: ${formatNumberWithComma(price)} تومان`;
+                                    }
+
+                                    // ذخیره مقدار انتخاب‌شده برای نوع محصول در Local Storage
+                                    localStorage.setItem('selectedProductVariant', this.value);
+                                });
+
+                                // بازیابی مقدار انتخاب‌شده از Local Storage و تنظیم آن به عنوان مقدار پیش‌فرض
+                                window.onload = function () {
+                                    var savedVariant = localStorage.getItem('selectedProductVariant');
+                                    if (savedVariant) {
+                                        document.getElementById('cart-qty').value = savedVariant;
+                                        var selectedOption = document.getElementById('cart-qty').options[document.getElementById('cart-qty').selectedIndex];
+                                        var price = parseInt(selectedOption.getAttribute('data-price'));
+                                        var salePrice = parseInt(selectedOption.getAttribute('data-sale-price'));
+
+                                        // به‌روزرسانی قیمت بر اساس انتخاب ذخیره‌شده
+                                        if (salePrice > 0) {
+                                            document.getElementById('price-display').innerHTML = `قیمت: <strike>${formatNumberWithComma(price)} تومان</strike> ${formatNumberWithComma(salePrice)} تومان`;
+                                        } else {
+                                            document.getElementById('price-display').innerHTML = `قیمت: ${formatNumberWithComma(price)} تومان`;
+                                        }
+                                    }
+                                };
+                            </script>
+                            <br>
+                            <div class="ula">
+                                <br>
+                                <div class="share-buttons">
+                                    <span class="share-text">اشتراک گذاری:</span>
+                                    <div class="ss">
+                                        <a class="share-btn telegram" href="#" title="اشتراک در تلگرام">
+                                            <i class="ri-telegram-line"></i>
+                                        </a>
+                                        <a class="share-btn whatsapp" href="#" title="اشتراک در واتساپ">
+                                            <i class="ri-whatsapp-line"></i>
+                                        </a>
+                                        <div class="sdw" style="display: contents;">
+                                            <a class="share-btn eitaa" href="#" title="اشتراک در ایتا">
+                                                <img src="{% static 'assets/img/Logo/bale-color.png' %}" alt="بله">
+                                            </a>
+                                            <a class="share-btn bale" href="#" title="اشتراک در بله">
+                                                <img src="{% static 'assets/img/Logo/eitaa-icon/eitaa-icon-colorful.png' %}"
+                                                     alt="بله">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <script>
+                                const pageUrl = encodeURIComponent("{{ request.build_absolute_uri }}");
+                                const pageTitle = encodeURIComponent(document.title);
+
+                                // تنظیم لینک‌های اشتراک‌گذاری
+                                document.querySelector('.telegram').href = `https://t.me/share/url?url=${pageUrl}&text=${pageTitle}`;
+                                document.querySelector('.whatsapp').href = `https://wa.me/?text=${pageTitle}%20${pageUrl}`;
+                                document.querySelector('.eitaa').href = `https://eitaa.com/share?url=${pageUrl}&text=${pageTitle}`;
+                                document.querySelector('.bale').href = `https://ble.ir/share?url=${pageUrl}&text=${pageTitle}`;
+
+                                // برای دستگاه‌های موبایل از لینک‌های اختصاصی استفاده می‌کنیم
+                                if (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                                    document.querySelector('.whatsapp').href = `whatsapp://send?text=${pageTitle}%20${pageUrl}`;
+                                    document.querySelector('.eitaa').href = `eitaa://share?url=${pageUrl}&text=${pageTitle}`;
+                                    document.querySelector('.bale').href = `bale://share?url=${pageUrl}&text=${pageTitle}`;
+                                }
+                            </script>
+                            <br>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <nav>
+        <div class="navbar">
+            <div class="sda">
+                <div class="nav-item" id="about">جدول آنالیز و دستورالعمل مصرف کود {{ product.name }}</div>
+                <!-- <div class="nav-item" id="contact">Contact</div> -->
+            </div>
+        </div>
+    </nav>
+
+    <div class="content">
+        <div class="sda-2" id="home-content">
+            <p>{{ product.description_in_product_page|linebreaksbr }}</p>
+        </div>
+
+        <div class="sda-2">
+            <div class="pic-sda-2" style="display: flex;">
+                <div class="product-item">
+                    <img class="sda-2_image" style="width: 50%; margin-left: auto; margin-right: auto; display: block;"
+                         src="{{ product.image_product_page1.url }}" alt="Image 1">
+                </div>
+                {% if product.image_product_page2 %}
+                    <div class="product-item">
+                        <img class="sda-2_image" style="width: 50%" src="{{ product.image_product_page2.url }}"
+                             alt="Image 2">
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <section class="product-slider">
+        <br>
+        <!--Heading-->
+        <div class="slider-heading">
+            <h3>سارکو <span> محصولات پیشنهادی</span></h3>
+        </div>
+
+        <!--Product-box-->
+        <div class="lSSlideOuter" style="direction: ltr;">
+            <ul id="autoWidth" class="cs-hidden">
+                {% for random_product in random_products %}
+                    <li class="item-a">
+                        <div class="product-box">
+                            <a href="{% url 'product' random_product.id %}">
+                                <strong>{{ random_product.name }}</strong>
+                                <img src="{{ random_product.picture.url }}" alt="{{ random_product.name }}">
+
+                                {% if random_product.sale_price %}
+                                    <!-- نمایش تگ برای محصولات دارای تخفیف -->
+                                    <div class="price-box">
+                                        <strike>
+                                            <p class="price" style="color: var(--salmon-pink);">
+                                                {{ random_product.price | intcomma }} تومان <br>
+                                            </p>
+                                        </strike>
+                                        <p class="price"
+                                           style="color: black;font-weight: var(--weight-700); ">{{ random_product.sale_price | intcomma }}
+                                            تومان</p>
+                                    </div>
+                                {% else %}
+                                    <!-- نمایش قیمت عادی برای محصولات بدون تخفیف -->
+                                    <p class="price"
+                                       style="color: var(--salmon-pink);">{{ random_product.price | intcomma }}
+                                        تومان</p>
+                                {% endif %}
+
+
+                            </a>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+            <br>
+        </div>
+    </section>
+
+
+    <!--
+      - TESTIMONIALS, CTA & SERVICE
+    -->
+
+    <div>
+
+        <div class="container">
+
+
+        </div>
+
+    </div>
+
+
+    <!--
+      - BLOG
+    -->
+
+
+</main>
+
+
+<!--
+  - FOOTER
+-->
+
+<footer>
+    {% include 'footer.html' %}
+</footer>
+
+<!-- dropdown -->
+<script src="{% static 'assets/js/dropdown.js' %}"></script>
+<!-- product-slider -->
+<script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightslider/1.1.6/js/lightslider.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#autoWidth').lightSlider({
+            autoWidth: true,
+            loop: true,
+            onSliderLoad: function () {
+                $('#autoWidth').removeClass('cS-hidden');
+            }
+        });
+    });
+</script>
+<!-- finish-product-slider -->
+<script src="{% static 'assets/js/product_page_navbar.js' %}"></script>
+<script src={% static 'assets/js/product_page.js' %}></script>
+<!-- slider -->
+<script src="{% static 'assets/js/app.js' %}"></script>
+<!--
+  - custom js link
+-->
+<script src={% static 'assets/js/script.js' %}></script>
+
+<!--
+  - ionicon link
+-->
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<!--=============== Ajax for add to shop cart ===============-->
+<script>
+    $(document).on('click', '#add-cart', function (e) {
+        e.preventDefault();
+
+        var productType = $('#cart-qty').val();
+        var productQty = $('#cart-select-product').val();
+
+        if (!productType || !productQty) {
+            alert('لطفاً نوع محصول و تعداد را انتخاب کنید.');
+            return;
+        }
+
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'cart_add' %}",
+            data: {
+                product_id: $('#add-cart').val(),
+                product_qty: productQty,
+                product_type: productType,
+                csrfmiddlewaretoken: '{{ csrf_token }}',
+                action: 'post'
+            },
+            success: function (json) {
+                document.getElementById('cart_quantity').textContent = json.qty;
+                // ریدایرکت به صفحه سبد خرید یا نمایش پیام موفقیت
+                window.location.href = "{% url 'cart_summary' %}";
+            },
+            error: function (xhr, errmsg, err) {
+                alert('مشکلی در ارسال درخواست به سرور پیش آمد.');
+            }
+        });
+    });
+</script>
+<script>
+    // تابع برای فرمت کردن اعداد با کاما
+    function formatNumberWithComma(number) {
+        return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    // تابع برای به‌روزرسانی قیمت بر اساس انتخاب
+    function updatePrice() {
+        var selectedOption = document.getElementById('cart-qty').options[document.getElementById('cart-qty').selectedIndex];
+        var price = parseInt(selectedOption.getAttribute('data-price'));
+        var salePrice = parseInt(selectedOption.getAttribute('data-sale-price'));
+
+        if (salePrice > 0) {
+            document.getElementById('price-display').innerHTML =
+                `قیمت:
+             <span class="original-price">
+                 <strike>${formatNumberWithComma(price)} تومان</strike>
+             </span>
+             ${formatNumberWithComma(salePrice)} تومان`;
+        } else {
+            document.getElementById('price-display').innerHTML =
+                `قیمت: ${formatNumberWithComma(price)} تومان`;
+        }
+    }
+
+    // بازنشانی فیلدها و به‌روزرسانی قیمت پس از بارگذاری صفحه
+    window.onload = function () {
+        // تنظیم مقدار پیش‌فرض برای فیلد انتخاب نوع محصول
+        document.getElementById('cart-qty').selectedIndex = 0;
+
+        // به‌روزرسانی قیمت بر اساس انتخاب اولیه
+        updatePrice();
+    };
+
+    // به‌روزرسانی قیمت بر اساس انتخاب نوع محصول
+    document.getElementById('cart-qty').addEventListener('change', function () {
+        updatePrice();
+    });
+
+    // افزودن محصول به سبد خرید و بازنشانی فیلدها
+    $(document).on('click', '#add-cart', function (e) {
+        e.preventDefault();
+
+        // دریافت مقدار انتخاب‌شده از فیلدها
+        var productType = $('#cart-qty').val();  // نوع محصول
+        var productQty = $('#cart-select-product').val();  // تعداد
+
+        // بررسی اینکه آیا هر دو مقدار انتخاب شده‌اند یا نه
+        if (!productType || !productQty) {
+            alert('لطفاً نوع محصول و تعداد را انتخاب کنید.');
+            return;  // جلوگیری از ارسال درخواست AJAX
+        }
+
+        $.ajax({
+            type: 'POST',
+            url: "{% url 'cart_add' %}",
+            data: {
+                product_id: $('#add-cart').val(),  // شناسه محصول
+                product_qty: productQty,  // تعداد
+                product_type: productType,  // نوع محصول
+                csrfmiddlewaretoken: '{{ csrf_token }}',  // توکن CSRF
+                action: 'post'
+            },
+            success: function (json) {
+                document.getElementById('cart_quantity').textContent = json.qty;
+
+                // بازنشانی فیلد انتخاب نوع محصول به حالت اولیه
+                document.getElementById('cart-qty').selectedIndex = 0;
+
+                // بازنشانی فیلد انتخاب تعداد به حالت اولیه
+                document.getElementById('cart-select-product').selectedIndex = 0;
+
+                // به‌روزرسانی قیمت بر اساس انتخاب اولیه
+                updatePrice();
+            },
+            error: function (xhr, errmsg, err) {
+                alert('مشکلی در ارسال درخواست به سرور پیش آمد. لطفاً دوباره تلاش کنید.');
+            }
+        });
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const purchaseButton = document.getElementById('purchase-button');
+        const dropdown = document.getElementById('cart-actions-dropdown');
+
+        purchaseButton.addEventListener('click', function (e) {
+            e.stopPropagation();
+            dropdown.classList.toggle('show');
+        });
+
+        // Close the dropdown if clicked outside
+        window.addEventListener('click', function () {
+            dropdown.classList.remove('show');
+        });
+    });
+</script>
+</body>
+
+</html>

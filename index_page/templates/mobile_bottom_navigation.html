@@ -1,0 +1,37 @@
+<div class="mobile-bottom-navigation">
+
+    <button class="action-btn" data-mobile-menu-open-btn>
+        <ion-icon name="menu-outline"></ion-icon>
+    </button>
+
+    {% if request.user.is_authenticated %}
+        <button class="action-btn">
+            <a href="{% url 'cart_summary' %}" style="text-decoration: none; color: inherit;">
+                <ion-icon name="bag-handle-outline"></ion-icon>
+            </a>
+        <span class="count">{{ cart|length }}</span>
+        </button>
+    {% endif %}
+
+
+    <button class="action-btn">
+        <a href="{% url 'Home' %}" style="text-decoration: none; color: inherit;">
+            <ion-icon name="home-outline"></ion-icon>
+        </a>
+    </button>
+
+
+    {% if not request.user.is_authenticated %}
+        <button class="action-btn">
+            <a class="login_hea2" href="{% url 'login' %}">
+                <i class="ri-login-box-line"></i>
+            </a>
+        </button>
+    {% endif %}
+
+
+    <button class="action-btn" data-mobile-menu-open-btn>
+        <ion-icon name="grid-outline"></ion-icon>
+    </button>
+
+</div>

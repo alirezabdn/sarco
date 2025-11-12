@@ -1,0 +1,10 @@
+<!-- stories/templates/stories/carousel.html -->
+<div class="carousel-container" style="display: block; text-align: center;">
+    {% for item in carousel_items %}
+        <div class="carousel-item" style="display: inline-block;">
+            <p>یشیس</p>
+        </div>
+    {% empty %}
+        <p>هیچ آیتمی وجود ندارد.</p>
+    {% endfor %}
+</div>

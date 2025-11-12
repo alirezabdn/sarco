@@ -1,0 +1,10 @@
+<h2>نتایج جستجو برای: "{{ query }}"</h2>
+<ul>
+    {% for product in products %}
+        <li>
+            <a href="{% url 'product' product.pk %}">{{ product.name }}</a>  <!-- تغییر به pk -->
+        </li>
+    {% empty %}
+        <li>محصولی پیدا نشد.</li>
+    {% endfor %}
+</ul>

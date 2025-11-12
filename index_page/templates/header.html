@@ -1,0 +1,205 @@
+{% load static %}
+<header style="background-color: #88A950;">
+
+    <!-- <div class="header-top">
+
+      <div class="container">
+
+        <ul class="header-social-container">
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+        <div class="header-alert-news">
+          <p>
+            <b>Free Shipping</b>
+            This Week Order Over - $55
+          </p>
+        </div>
+
+        <div class="header-top-actions">
+
+          <select name="currency">
+
+            <option value="usd">USD &dollar;</option>
+            <option value="eur">EUR &euro;</option>
+
+          </select>
+
+          <select name="language">
+
+            <option value="en-US">English</option>
+            <option value="es-ES">Espa&ntilde;ol</option>
+            <option value="fr">Fran&ccedil;ais</option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+    </div> -->
+
+    <div class="header-main">
+
+        <div class="container">
+            <nav class="desktop-navigation-menu">
+
+                <div class="container">
+
+                    <ul class="desktop-menu-category-list" style="font-weight: 500;font-size: var(--fs-7);">
+
+                        <li class="menu-category">
+                            <a href="{% url 'Home' %}" class="menu-title">صفحه اصلی</a>
+                        </li>
+
+                        <li class="menu-category">
+                            <a class="menu-title"><span class="divider"></span>محصولات</a>
+
+                            <div class="dropdown-panel">
+
+                                <ul class="dropdown-panel-list">
+
+                                    <li class="menu-title">
+                                        <a>پودری</a>
+                                    </li>
+
+                                    <li class="panel-list-item">
+                                        <a href="{% url 'category_products' 10 %}">پودری</a>
+                                    </li>
+
+                                    <li class="panel-list-item">
+                                        <a class="rr3" href="#">
+                                            <img src="{% static 'assets/img/0-0-50__Formica__1Kg.png' %}"
+                                                 alt="headphone collection"
+                                                 style="width: 50%;border: 2px solid #a2c046;">
+                                        </a>
+                                    </li>
+
+                                </ul>
+                                <ul></ul>
+                                <ul class="dropdown-panel-list">
+
+                                    <li class="menu-title">
+                                        <a>مایع</a>
+                                    </li>
+
+                                    <li class="panel-list-item">
+                                        <a href="{% url 'category_products' 11 %}">مایع</a>
+                                    </li>
+                                    <li class="panel-list-item">
+                                        <a class="rr2" href="#">
+                                            <img src="{% static 'assets/img/8-5-8_Formica.png' %}" alt="men's fashion"
+                                                 style="width: 50%;border: 2px solid #a2c046;">
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+
+
+                        <li class="menu-category">
+                            <a href="{% url 'cart_summary' %}" class="menu-title shopping_cart"><i class="ri-shopping-cart-line"></i><span class="divider"></span></a>
+                        </li>
+                        {% if user.is_authenticated %}
+                            <div class="dropdown">
+                                <input type="checkbox" id="toggleDropdown"/>
+                                <label for="toggleDropdown" class="dropbtn">
+                                    <img
+                                            src="{% static 'assets/images/icons/circle-user-regular.svg' %}"
+                                            alt="Profile"
+                                            class="profile-img"
+                                    />
+                                    <span class="username">{{ user.username }}</span>
+                                    <span class="arrow"><i class="ri-arrow-down-line"></i></span>
+                                </label>
+                                <div class="dropdown-content">
+                                    <a class="dropdown_a" href="{% url "password_change" %}"><span class="icon"><i
+                                            style="margin: 0 0 0 15px;" class="ri-lock-line"></i></span>تغیر پسورد</a>
+                                    <a class="dropdown_a" href="{% url 'cart_summary' %}">
+                                          <span class="icon">
+                                              <i style="margin: 0 0 0 15px;" class="ri-shopping-cart-line"></i>
+                                          </span>
+                                            سبد خرید
+                                            <span class="badge bg-dark text-white ms-1"</span>
+                                    </a>
+
+                                    <hr/>
+                                    <a href="{% url 'logout' %}"><span class="icon"><i
+                                            class="ri-logout-box-line"></i></span>خروج</a>
+                                </div>
+                            </div>
+                        {% else %}
+                            <div class="header-user-actions">
+                                <button class="action-btn">
+                                    <a class="login_hea" href="{% url 'login' %}"><span class="divider"></span>ورود</a>
+                                </button>
+                                <button class="action-btn">
+                                    <a class="login_hea" href="{% url 'signup' %}"><span class="divider"></span>ثبت نام</a>
+                                </button>
+                            </div>
+                        {% endif %}
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                            aria-label="Close"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+
+                    </ul>
+
+                </div>
+
+            </nav>
+
+
+            <div class="header-search-container">
+
+                <input type="search" name="search" class="search-field" placeholder="جستجو کنید...">
+
+                <button class="search-btn">
+                    <ion-icon name="search-outline"></ion-icon>
+                </button>
+
+            </div>
+            <div class="inp">
+                <p class="inp1">شماره پشتیبانی: 09000000</p>
+                <p class="inp2">پشتیبانی آنلاین ۲۴/۷</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    {% include 'mobile_bottom_navigation.html' %}
+
+    {% include 'mobile_navigation_menu.html' %}
+
+</header>
+

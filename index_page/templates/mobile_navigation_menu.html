@@ -1,0 +1,71 @@
+<nav class="mobile-navigation-menu  has-scrollbar" data-mobile-menu>
+
+    <div class="menu-top">
+        <h2 class="menu-title">Formica</h2>
+
+        <button class="menu-close-btn" data-mobile-menu-close-btn>
+            <ion-icon name="close-outline"></ion-icon>
+        </button>
+    </div>
+
+    <ul class="mobile-menu-category-list">
+
+        <li class="menu-category">
+            <a href="{% url 'Home' %}" class="menu-title">صفحه اصلی</a>
+        </li>
+
+        <li class="menu-category">
+
+            <button class="accordion-menu" data-accordion-btn>
+                <p class="menu-title">محصولات</p>
+
+                <div>
+                    <ion-icon name="add-outline" class="add-icon"></ion-icon>
+                    <ion-icon name="remove-outline" class="remove-icon"></ion-icon>
+                </div>
+            </button>
+
+            <ul class="submenu-category-list" data-accordion>
+
+                <li class="panel-list-item">
+                    <a class="submenu-title" href="{% url 'category_products' 10 %}">پودری</a>
+                </li>
+
+                <li class="panel-list-item">
+                    <a class="submenu-title" href="{% url 'category_products' 11 %}">مایع</a>
+                </li>
+
+            </ul>
+
+        </li>
+
+
+        <li class="menu-category">
+            <a href="{% url 'contact_us' %}" class="menu-title">تماس با ما</a>
+        </li>
+
+    </ul>
+
+    <div class="menu-bottom">
+        <br>
+        <br>
+
+        <ul class="menu-social-container">
+
+            <li>
+                <a target="_blank" href="https://www.instagram.com/sarcoagro1/" class="social-link">
+                    <ion-icon name="logo-instagram"></ion-icon>
+                </a>
+            </li>
+
+            <li>
+                <a target="_blank" href="https://wa.me/989392369996" class="social-link">
+                    <ion-icon name="logo-whatsapp"></ion-icon>
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</nav>
